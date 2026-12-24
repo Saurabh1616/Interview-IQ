@@ -2,7 +2,7 @@
 
 Prepare smarter. Interview better.
 
-**Live site:** https://interviewiq-eo6r.onrender.com (on a free plan, so the first visit can take up to a minute)
+**Live site:** https://interviewiq-aihelp.onrender.com (on a free plan, so the first visit can take up to a minute)
 
 InterviewIQ runs practice interviews written from your resume and the job you want. It marks up your own words, scores each answer on six criteria, and builds the next question from your last answer.
 

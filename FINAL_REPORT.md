@@ -2,7 +2,7 @@
 
 24 December 2026
 
-InterviewIQ is live at https://interviewiq-eo6r.onrender.com, on Render's free plan with a free MongoDB Atlas cluster and a Gemini key. On the live site, a test account signed up, uploaded a resume, answered one question, got real AI feedback and a report, and was then deleted.
+InterviewIQ is live at https://interviewiq-aihelp.onrender.com, on Render's free plan with a free MongoDB Atlas cluster and a Gemini key. On the live site, a test account signed up, uploaded a resume, answered one question, got real AI feedback and a report, and was then deleted.
 
 ## 1. Completed
 
@@ -22,8 +22,8 @@ InterviewIQ is live at https://interviewiq-eo6r.onrender.com, on Render's free p
 
 | Part | What was checked | What was not |
 | --- | --- | --- |
-| Gemini quality | Two short live interviews: resume analysis, questions, one evaluated answer and a report each | Scores and questions over many interviews. `gemini-helium`, the first choice, failed six of seven requests on 24 December 2026 (timeouts and server errors). `gemini-3.5-flash-lite` took over each time |
-| Google sign-in | The full exchange with Google's replies stubbed, including forged, expired and replayed ones | A real Google account |
+| Gemini quality | Three short live interviews: resume analysis, questions, one evaluated answer and a report each | Scores and questions over many interviews. `gemini-helium`, the first choice, failed seven of eight requests on 24 December 2026 (timeouts and server errors). `gemini-3.5-flash-lite` took over each time |
+| Google sign-in | The full exchange with Google's replies stubbed, including forged, expired and replayed ones. On the live site, Google accepts the client and shows its sign-in page | Completing sign-in with a real Google account |
 | Groq | Request handling and parsing, with scripted replies | A real request |
 | Atlas Vector Search | In-server and keyword ranking | A query against a real Atlas index |
 | Cloudinary | GridFS storage, the default | Upload to a real Cloudinary account |
@@ -60,11 +60,11 @@ https://github.com/Saurabh1616/interviewiq (public)
 
 ## 7. Frontend URL
 
-https://interviewiq-eo6r.onrender.com
+https://interviewiq-aihelp.onrender.com
 
 ## 8. Backend URL
 
-https://interviewiq-eo6r.onrender.com/api (the same service)
+https://interviewiq-aihelp.onrender.com/api (the same service)
 
 ## 9. Environment variables to set
 
@@ -78,4 +78,3 @@ Optional: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (Google sign-in), `SMTP_
 
 1. Run a few full interviews and read the feedback critically before sharing the link.
 2. Optional: add `SMTP_URL` and `MAIL_FROM` on Render. Until then, password reset is unavailable on the live site.
-3. Optional: move the Render service to Singapore. The database is in Mumbai and the service is in Oregon, which adds delay to every request.
