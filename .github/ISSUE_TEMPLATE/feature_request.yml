@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an enhancement or new capability for Interview IQ
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What friction or gap does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, UI, or API change you'd like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approaches or workarounds you considered.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Interview Experience
+        - Resume & Job Matching
+        - Analytics & Progress
+        - AI Providers & Evaluation
+        - Auth & Security
+        - Documentation / DX
+        - Other

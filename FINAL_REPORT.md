@@ -56,7 +56,7 @@ Also driven in Chromium: sign up through results, PDF export, history, log out, 
 
 ## 6. GitHub URL
 
-https://github.com/Saurabh1616/interviewiq (public)
+https://github.com/Saurabh1616/Interview-IQ (public)
 
 ## 7. Frontend URL
 

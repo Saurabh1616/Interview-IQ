@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/Saurabh1616/Interview-IQ/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: Live Demo
+    url: https://interviewiq-aihelp.onrender.com
+    about: Try the deployed Interview IQ web app (free-tier cold start may take ~1 min).
