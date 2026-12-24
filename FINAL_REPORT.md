@@ -32,7 +32,6 @@ InterviewIQ is built and runs end to end on a local machine. It is **not deploye
 ## 3. Not completed
 
 - Deployment
-- Publishing to GitHub
 - Email verification, OCR for scanned resumes
 
 ## 4. Technologies
@@ -56,7 +55,7 @@ Also driven in Chromium: sign up through results, PDF export, history, log out, 
 
 ## 6. GitHub URL
 
-None yet. The work is committed locally.
+https://github.com/Saurabh1616/interviewiq (private)
 
 ## 7. Frontend URL
 
@@ -76,9 +75,8 @@ Optional: `SMTP_URL` and `MAIL_FROM` (password reset), `CLOUDINARY_*`, `ATLAS_VE
 
 ## 10. Steps left
 
-1. Create the GitHub repository `interviewiq` and push.
-2. Create a free MongoDB Atlas cluster and a database user. Allow access from `0.0.0.0/0`. Copy the connection string.
-3. Create a Gemini key at https://aistudio.google.com/apikey.
-4. In Render: New, Blueprint, choose the repository. Enter `MONGODB_URI`, `GEMINI_API_KEY`, and the Render address as `CLIENT_URL`. This one service runs the whole app.
-5. Run one real interview and read the feedback critically before sharing the link.
-6. Optional: put Vercel in front, following "Deployment" in the README.
+1. Create a free MongoDB Atlas cluster and a database user. Allow access from `0.0.0.0/0`. Copy the connection string.
+2. Create a Gemini key at https://aistudio.google.com/apikey.
+3. In Render: New, Blueprint, choose the repository. Enter `MONGODB_URI`, `GEMINI_API_KEY`, and the Render address as `CLIENT_URL`. This one service runs the whole app.
+4. Run one real interview and read the feedback critically before sharing the link.
+5. Optional: put Vercel in front, following "Deployment" in the README.

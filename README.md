@@ -61,7 +61,7 @@ server/
 You need Node 22.12 or newer.
 
 ```bash
-git clone YOUR-REPOSITORY-URL interviewiq
+git clone https://github.com/Saurabh1616/interviewiq.git
 cd interviewiq
 npm install
 cp .env.example .env
