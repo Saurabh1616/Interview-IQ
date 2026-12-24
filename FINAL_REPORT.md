@@ -28,7 +28,6 @@ InterviewIQ is built and runs end to end on a local machine. It is **not deploye
 | Password reset email | The full flow using the on-screen development link | Sending through a real mail server |
 | Voice input | Buttons, blocked-microphone message, unsupported browsers | Speaking into a real microphone |
 | GitHub Actions, Render, Vercel | The same commands, run by hand on a clean copy | A run on those services |
-| Automatic local MongoDB | The app with a MongoDB that was already running | The first-start download, which this machine's network blocked |
 
 ## 3. Not completed
 
@@ -53,7 +52,7 @@ Run on a clean copy of the project, against MongoDB 8:
 | Production build | Succeeded |
 | `npm audit` | 0 vulnerabilities |
 
-Also driven in Chromium: sign up through results, PDF export, history, log out, password reset, demo mode, account deletion, and one account being refused another's interview. No console errors, and no sideways scrolling on the phone-size pages checked. The production server was started and refused to run without its secrets, rejected a foreign origin, and set secure cookies.
+Also driven in Chromium: sign up through results, PDF export, history, log out, password reset, demo mode, account deletion, and one account being refused another's interview. No console errors, and no sideways scrolling on the phone-size pages checked. The production server was started and refused to run without its secrets, rejected a foreign origin, and set secure cookies. `npm run dev` was started with no configuration and downloaded its own MongoDB.
 
 ## 6. GitHub URL
 
