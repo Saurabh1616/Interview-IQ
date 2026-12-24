@@ -1,7 +1,7 @@
 # Render Blueprint. Values marked sync: false are asked for in the dashboard and never stored here.
 services:
   - type: web
-    name: interviewiq-ai
+    name: interviewiq-aihelp
     runtime: node
     plan: free
     # Closest Render region to a database in Mumbai. Cannot be changed after the service is created.
