@@ -4,6 +4,8 @@ services:
     name: interviewiq
     runtime: node
     plan: free
+    # Closest Render region to a database in Mumbai. Cannot be changed after the service is created.
+    region: singapore
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
