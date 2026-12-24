@@ -2,7 +2,7 @@
 
 24 December 2026
 
-InterviewIQ is built and runs end to end on a local machine. It is **not deployed**, and it has **never been run against a live AI model**, because both need accounts and keys that only the owner can create.
+InterviewIQ is live at https://interviewiq-eo6r.onrender.com, on Render's free plan with a free MongoDB Atlas cluster and a Gemini key. On the live site, a test account signed up, uploaded a resume, answered one question, got real AI feedback and a report, and was then deleted.
 
 ## 1. Completed
 
@@ -22,16 +22,16 @@ InterviewIQ is built and runs end to end on a local machine. It is **not deploye
 
 | Part | What was checked | What was not |
 | --- | --- | --- |
-| Gemini and Groq | Request handling, parsing, retries and fallback, with scripted replies | A real request, and the quality of real questions and scores |
+| Gemini quality | One real resume analysis, question set, answer evaluation and report, all from `gemini-3.5-flash-lite` | Scores and questions over many interviews. `gemini-helium`, the first choice, failed all five requests on 24 December 2026 (timeouts and server errors), so the backup answered each time |
+| Groq | Request handling and parsing, with scripted replies | A real request |
 | Atlas Vector Search | In-server and keyword ranking | A query against a real Atlas index |
 | Cloudinary | GridFS storage, the default | Upload to a real Cloudinary account |
 | Password reset email | The full flow using the on-screen development link | Sending through a real mail server |
 | Voice input | Buttons, blocked-microphone message, unsupported browsers | Speaking into a real microphone |
-| Render, Vercel | The same commands, run by hand on a clean copy and in GitHub Actions, which passed | A run on those services |
+| Vercel | Configuration only. It is optional | A deployment |
 
 ## 3. Not completed
 
-- Deployment
 - Email verification, OCR for scanned resumes
 
 ## 4. Technologies
@@ -44,7 +44,7 @@ Run on a clean copy of the project, against MongoDB 8:
 
 | Check | Result |
 | --- | --- |
-| Server tests | 41 of 41 passed |
+| Server tests | 43 of 43 passed |
 | Client tests | 17 of 17 passed |
 | TypeScript, client and server | No errors |
 | ESLint | No problems |
@@ -55,15 +55,15 @@ Also driven in Chromium: sign up through results, PDF export, history, log out, 
 
 ## 6. GitHub URL
 
-https://github.com/Saurabh1616/interviewiq (private)
+https://github.com/Saurabh1616/interviewiq (public)
 
 ## 7. Frontend URL
 
-None. Not deployed.
+https://interviewiq-eo6r.onrender.com
 
 ## 8. Backend URL
 
-None. Not deployed.
+https://interviewiq-eo6r.onrender.com/api (the same service)
 
 ## 9. Environment variables to set
 
@@ -75,8 +75,6 @@ Optional: `SMTP_URL` and `MAIL_FROM` (password reset), `CLOUDINARY_*`, `ATLAS_VE
 
 ## 10. Steps left
 
-1. Create a free MongoDB Atlas cluster and a database user. Allow access from `0.0.0.0/0`. Copy the connection string.
-2. Create a Gemini key at https://aistudio.google.com/apikey.
-3. In Render: New, Blueprint, choose the repository. Enter `MONGODB_URI`, `GEMINI_API_KEY`, and the Render address as `CLIENT_URL`. This one service runs the whole app.
-4. Run one real interview and read the feedback critically before sharing the link.
-5. Optional: put Vercel in front, following "Deployment" in the README.
+1. Run a few full interviews and read the feedback critically before sharing the link.
+2. Optional: add `SMTP_URL` and `MAIL_FROM` on Render. Until then, password reset is unavailable on the live site.
+3. Optional: move the Render service to Singapore. The database is in Mumbai and the service is in Oregon, which adds delay to every request.

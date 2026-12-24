@@ -8,6 +8,10 @@ import { GroqProvider } from './groq.js';
 import { AIError, type AIErrorKind, type AIProvider } from './types.js';
 
 const ATTEMPT_TIMEOUT_MS = 40_000;
+/** Shorter limit when another model is waiting to take over. */
+const TIMEOUT_WITH_BACKUP_MS = 15_000;
+/** How long a model that just failed is tried last instead of in its usual place. */
+const COOLDOWN_MS = 10 * 60_000;
 const RETRY_DELAY_MS = env.isTest ? 5 : 1500;
 
 /** Providers in the order they should be tried. Empty means demo mode. */
@@ -23,9 +27,18 @@ function configuredProviders(): AIProvider[] {
 }
 
 let providers = configuredProviders();
+const coolingUntil = new Map<AIProvider, number>();
+
+/** Usual order, except that models which failed recently go to the back. */
+function currentOrder(): AIProvider[] {
+  const cooling = (p: AIProvider) => (coolingUntil.get(p) ?? 0) > Date.now();
+  return [...providers.filter((p) => !cooling(p)), ...providers.filter(cooling)];
+}
+
 /** Lets tests supply a scripted provider. */
 export const setProviders = (next: AIProvider[]) => {
   providers = next;
+  coolingUntil.clear();
 };
 
 export const aiConfigured = () => providers.length > 0;
@@ -61,14 +74,14 @@ export interface Prompt {
   maxTokens: number;
 }
 
-async function attempt<T>(provider: AIProvider, prompt: Prompt, schema: z.ZodType<T>, correction = ''): Promise<T> {
+async function attempt<T>(provider: AIProvider, prompt: Prompt, schema: z.ZodType<T>, timeoutMs: number, correction = ''): Promise<T> {
   let raw: string;
   try {
     raw = await provider.generate({
       system: prompt.system,
       prompt: prompt.user + correction,
       maxTokens: prompt.maxTokens,
-      signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
     if (e instanceof AIError) throw e;
@@ -87,7 +100,7 @@ async function attempt<T>(provider: AIProvider, prompt: Prompt, schema: z.ZodTyp
   }
   if (correction) throw new AIError('invalid', problem);
   // One chance to fix its own output before moving on.
-  return attempt(provider, prompt, schema, `\n\nYour previous reply was rejected: ${problem}\nReply again with only the corrected JSON object.`);
+  return attempt(provider, prompt, schema, timeoutMs, `\n\nYour previous reply was rejected: ${problem}\nReply again with only the corrected JSON object.`);
 }
 
 /**
@@ -97,15 +110,18 @@ async function attempt<T>(provider: AIProvider, prompt: Prompt, schema: z.ZodTyp
 export async function generateStructured<T>(prompt: Prompt, schema: z.ZodType<T>): Promise<{ data: T; engine: string }> {
   let last = new AIError('provider', 'No AI provider is configured.');
   for (let pass = 0; pass < 2; pass++) {
-    for (const provider of providers) {
+    const order = currentOrder();
+    for (const [i, provider] of order.entries()) {
       const started = Date.now();
       try {
-        const data = await attempt(provider, prompt, schema);
+        const data = await attempt(provider, prompt, schema, i < order.length - 1 ? TIMEOUT_WITH_BACKUP_MS : ATTEMPT_TIMEOUT_MS);
+        coolingUntil.delete(provider);
         logger.info({ prompt: prompt.name, model: provider.model, ms: Date.now() - started }, 'AI call');
         return { data, engine: provider.id };
       } catch (e) {
         if (!(e instanceof AIError)) throw e;
         logger.warn({ prompt: prompt.name, model: provider.model, kind: e.kind, ms: Date.now() - started }, 'AI call failed');
+        if (e.transient || e.kind === 'quota') coolingUntil.set(provider, Date.now() + COOLDOWN_MS);
         last = e;
       }
     }
