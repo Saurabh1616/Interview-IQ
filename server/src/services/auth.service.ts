@@ -86,7 +86,7 @@ export async function login(email: string, password: string): Promise<UserDoc> {
 
 export async function verifyPassword(userId: Types.ObjectId, password: string) {
   const user = await User.findById(userId).select('+passwordHash');
-  return Boolean(user && (await bcrypt.compare(password, user.passwordHash)));
+  return Boolean(user?.passwordHash && (await bcrypt.compare(password, user.passwordHash)));
 }
 
 /** Returns a reset link only outside production, when there is no mail server to send it. */
@@ -108,7 +108,7 @@ export async function requestPasswordReset(email: string): Promise<string | null
 export async function resetPassword(token: string, password: string): Promise<void> {
   const user = await User.findOneAndUpdate(
     { resetTokenHash: sha256(token), resetTokenExpiresAt: { $gt: new Date() } },
-    { $unset: { resetTokenHash: 1, resetTokenExpiresAt: 1 }, $set: { passwordHash: await hashPassword(password) }, $inc: { tokenVersion: 1 } },
+    { $unset: { resetTokenHash: 1, resetTokenExpiresAt: 1 }, $set: { passwordHash: await hashPassword(password), hasPassword: true }, $inc: { tokenVersion: 1 } },
   );
   if (!user) throw new AppError(400, 'invalid_reset_token', 'This reset link has expired or was already used. Request a new one.');
   await Session.deleteMany({ userId: user._id });

@@ -77,8 +77,8 @@ export const api = {
     logout: () => post<void>('/auth/logout'),
     forgot: (email: string) => post<{ message: string; devResetLink?: string }>('/auth/forgot-password', { email }),
     reset: (token: string, password: string) => post<{ message: string }>('/auth/reset-password', { token, password }),
-    update: (b: Partial<Omit<User, 'id' | 'email'>>) => request<{ user: User }>('PATCH', '/auth/me', b),
-    remove: (password: string) => del('/auth/me', { password }),
+    update: (b: Partial<Omit<User, 'id' | 'email' | 'hasPassword'>>) => request<{ user: User }>('PATCH', '/auth/me', b),
+    remove: (proof: { password: string } | { email: string }) => del('/auth/me', proof),
   },
   resumes: {
     list: () => get<{ resumes: ResumeSummary[]; limit: number }>('/resumes'),

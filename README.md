@@ -84,6 +84,7 @@ Open http://localhost:5173. Without `MONGODB_URI`, the first start downloads a l
 | `TRUST_PROXY_HOPS` | production | 1 on Render alone, 2 with Vercel in front |
 | `GEMINI_API_KEY` | for real feedback | Primary AI provider |
 | `GROQ_API_KEY` | optional | Alternative AI provider |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | for Google sign-in | From a Google OAuth client whose redirect address is `CLIENT_URL` + `/api/auth/google/callback`. Without them the button is hidden |
 | `SMTP_URL`, `MAIL_FROM` | for password reset | Without them, production says resets are unavailable |
 | `CLOUDINARY_*` | optional | Stores resume files outside the database |
 | `ATLAS_VECTOR_INDEX` | optional | Name of a vector index on `resumechunks.embedding`: 768 dimensions, cosine, with `resumeId` as a filter field |
@@ -95,6 +96,7 @@ All paths start with `/api`. Except for the first group, `/health` and `/meta`, 
 | Method and path | Does |
 | --- | --- |
 | `POST /auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh` | Sessions |
+| `GET /auth/google`, `/auth/google/callback` | Google sign-in |
 | `POST /auth/forgot-password`, `/auth/reset-password` | Password reset |
 | `GET`, `PATCH`, `DELETE /auth/me` | Read, update or delete the account |
 | `GET /resumes`, `POST /resumes/upload` | List and upload (field `file`) |

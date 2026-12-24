@@ -9,6 +9,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { authIpLimiter, credentialLimiter, heavyAILimiter, interviewLimiter } from '../middleware/rateLimit.js';
 import { aiInfo } from '../services/ai/index.js';
 import * as analytics from '../services/analytics.service.js';
+import { googleConfigured } from '../services/google.service.js';
 import { unprocessable } from '../utils/errors.js';
 
 export const api = Router();
@@ -17,7 +18,7 @@ api.get('/health', (_req, res) => {
   const ok = databaseReady();
   res.status(ok ? 200 : 503).json({ status: ok ? 'ok' : 'degraded', database: ok ? 'connected' : 'disconnected' });
 });
-api.get('/meta', (_req, res) => void res.json({ ai: aiInfo() }));
+api.get('/meta', (_req, res) => void res.json({ ai: aiInfo(), auth: { google: googleConfigured() } }));
 
 const authRoutes = Router();
 authRoutes.use(authIpLimiter);
@@ -25,6 +26,8 @@ authRoutes.post('/register', credentialLimiter, auth.register);
 authRoutes.post('/login', credentialLimiter, auth.login);
 authRoutes.post('/forgot-password', credentialLimiter, auth.forgotPassword);
 authRoutes.post('/reset-password', credentialLimiter, auth.resetPassword);
+authRoutes.get('/google', auth.googleStart);
+authRoutes.get('/google/callback', auth.googleCallback);
 api.post('/auth/refresh', auth.refresh);
 api.post('/auth/logout', auth.logout);
 api.get('/auth/me', requireAuth, auth.me);

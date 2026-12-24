@@ -36,6 +36,9 @@ const schema = z.object({
   CLOUDINARY_API_KEY: optional,
   CLOUDINARY_API_SECRET: optional,
 
+  GOOGLE_CLIENT_ID: optional,
+  GOOGLE_CLIENT_SECRET: optional,
+
   SMTP_URL: optional,
   MAIL_FROM: z.string().default('InterviewIQ <no-reply@localhost>'),
 });

@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import { env } from '../config/env.js';
+import { logger } from '../config/logger.js';
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '../middleware/auth.js';
 import { Interview } from '../models/Interview.js';
 import { JobDescription } from '../models/JobDescription.js';
@@ -8,8 +9,9 @@ import { ResumeChunk } from '../models/ResumeChunk.js';
 import { Session } from '../models/Session.js';
 import type { UserDoc } from '../models/User.js';
 import * as auth from '../services/auth.service.js';
+import * as google from '../services/google.service.js';
 import { removeStoredFile } from '../services/resume.service.js';
-import { AppError, unauthorized } from '../utils/errors.js';
+import { AppError, notFound, unauthorized } from '../utils/errors.js';
 import { deleteAccountBody, forgotBody, loginBody, profileBody, registerBody, resetBody } from '../validators/index.js';
 
 const cookie = { httpOnly: true, secure: env.isProduction, sameSite: 'lax' } as const;
@@ -29,6 +31,7 @@ const present = (u: UserDoc) => ({
   experienceLevel: u.experienceLevel,
   interviewType: u.preferences?.interviewType ?? '',
   onboarded: Boolean(u.onboardedAt),
+  hasPassword: u.hasPassword,
 });
 
 async function openSession(res: Response, user: UserDoc) {
@@ -47,6 +50,33 @@ export async function login(req: Request, res: Response) {
   const user = await auth.login(email, password);
   await openSession(res, user);
   res.json({ user: present(user) });
+}
+
+const GOOGLE_COOKIE = 'iq_google';
+const GOOGLE_PATH = '/api/auth/google';
+export function googleStart(_req: Request, res: Response) {
+  if (!google.googleConfigured()) throw notFound('Google sign-in');
+  const attempt = google.newAttempt();
+  res.cookie(GOOGLE_COOKIE, google.packAttempt(attempt), { ...cookie, path: GOOGLE_PATH, maxAge: 10 * 60_000 });
+  res.redirect(google.authorizeUrl(attempt));
+}
+/** People arrive here from Google, so every outcome is a page, never JSON. */
+export async function googleCallback(req: Request, res: Response) {
+  if (!google.googleConfigured()) throw notFound('Google sign-in');
+  const attempt = google.unpackAttempt(cookies(req)[GOOGLE_COOKIE]);
+  res.clearCookie(GOOGLE_COOKIE, { ...cookie, path: GOOGLE_PATH });
+  try {
+    const { code, state, error } = req.query;
+    if (!attempt || state !== attempt.state) throw new google.GoogleSignInError('google_expired');
+    if (error) throw new google.GoogleSignInError(error === 'access_denied' ? 'google_cancelled' : 'google_failed');
+    if (typeof code !== 'string') throw new google.GoogleSignInError('google_failed');
+    const { user, passwordRemoved } = await google.signInWithGoogle(await google.exchangeCode(code, attempt));
+    await openSession(res, user);
+    res.redirect(`${env.clientUrl}/dashboard#${passwordRemoved ? 'google-linked' : 'google'}`);
+  } catch (e) {
+    if (!(e instanceof google.GoogleSignInError)) logger.error({ err: (e as Error).message }, 'Google sign-in failed');
+    res.redirect(`${env.clientUrl}/login?error=${e instanceof google.GoogleSignInError ? e.code : 'google_failed'}`);
+  }
 }
 export async function refresh(req: Request, res: Response) {
   const token = cookies(req)[REFRESH_COOKIE];
@@ -86,8 +116,10 @@ export async function resetPassword(req: Request, res: Response) {
   clear(res).json({ message: 'Password changed. Log in with your new password.' });
 }
 export async function deleteAccount(req: Request, res: Response) {
-  const { password } = deleteAccountBody.parse(req.body);
-  if (!(await auth.verifyPassword(req.user._id, password))) throw new AppError(400, 'wrong_password', 'That password is not correct.');
+  const { password, email } = deleteAccountBody.parse(req.body);
+  if (!req.user.hasPassword) {
+    if (email !== req.user.email) throw new AppError(400, 'wrong_email', 'That is not the email on this account.');
+  } else if (!(await auth.verifyPassword(req.user._id, password))) throw new AppError(400, 'wrong_password', 'That password is not correct.');
   const userId = req.user._id;
   for (const r of await Resume.find({ userId }).select('storageDriver storagePath')) await removeStoredFile(r);
   await Promise.all([Resume, ResumeChunk, JobDescription, Interview, Session].map((m) => (m as typeof Session).deleteMany({ userId })));

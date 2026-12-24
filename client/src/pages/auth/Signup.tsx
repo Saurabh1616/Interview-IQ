@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
 import { FormError } from '@/components/FormError';
+import { GoogleSignIn } from '@/components/GoogleSignIn';
 import { PasswordInput } from '@/components/PasswordInput';
 import { Button, Field, Input } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
@@ -26,6 +27,7 @@ export default function Signup() {
   });
   return (
     <AuthLayout title="Create your account" body="Then add a resume and start your first interview." footer={<>Already have an account? <Link to="/login" className={linkClass}>Log in</Link></>}>
+      <GoogleSignIn />
       <form onSubmit={submit} noValidate className="space-y-5">
         <FormError message={errors.root?.message} />
         <Field label="Full name" error={errors.name?.message}>{(p) => <Input autoComplete="name" autoFocus {...p} {...register('name')} />}</Field>

@@ -8,7 +8,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { ToastProvider } from '@/context/ToastContext';
 import type { Evaluation, Interview, User } from '@/types';
 
-export const user: User = { id: 'u1', name: 'Asha Verma', email: 'asha@example.com', currentRole: '', targetRole: 'Backend developer', experienceLevel: 'entry', interviewType: 'technical', onboarded: true };
+export const user: User = { id: 'u1', name: 'Asha Verma', email: 'asha@example.com', currentRole: '', targetRole: 'Backend developer', experienceLevel: 'entry', interviewType: 'technical', onboarded: true, hasPassword: true };
 
 export const evaluation: Evaluation = {
   questionId: 'q1', engine: 'ai', score: 6.5,
@@ -33,7 +33,7 @@ export function stubApi(routes: Record<string, Reply>, signedIn: User | null = u
   const all: Record<string, Reply> = {
     'GET /auth/me': signedIn ? { body: { user: signedIn } } : { status: 401, body: { error: { code: 'UNAUTHENTICATED', message: 'Log in to continue.' } } },
     'POST /auth/refresh': { status: 401, body: { error: { code: 'UNAUTHENTICATED', message: 'Log in to continue.' } } },
-    'GET /meta': { body: { ai: { configured: true, provider: 'gemini', model: 'test' } } },
+    'GET /meta': { body: { ai: { configured: true, provider: 'gemini', model: 'test' }, auth: { google: false } } },
     ...routes,
   };
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {

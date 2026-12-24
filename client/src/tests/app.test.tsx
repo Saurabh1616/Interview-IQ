@@ -31,6 +31,31 @@ describe('access', () => {
   });
 });
 
+describe('Google sign-in', () => {
+  const meta = { 'GET /meta': { body: { ai: { configured: true, provider: 'gemini', model: 'test' }, auth: { google: true } } } };
+  it('is offered only when the server supports it', async () => {
+    stubApi(meta, null);
+    const { unmount } = openApp('/login?error=google_cancelled');
+    expect(await screen.findByRole('link', { name: 'Continue with Google' }, slow)).toHaveAttribute('href', '/api/auth/google');
+    expect(screen.getByText('Google sign-in was cancelled.')).toBeInTheDocument();
+    unmount();
+    stubApi({}, null);
+    openApp('/signup');
+    await screen.findByLabelText('Full name', {}, slow);
+    expect(screen.queryByRole('link', { name: 'Continue with Google' })).toBeNull();
+  });
+  it('picks up the session on the way back, and explains a removed password', async () => {
+    window.history.replaceState(null, '', '/dashboard#google-linked');
+    stubApi({ 'GET /jobs': { body: { jobs: [] } } });
+    localStorage.removeItem('iq:session');
+    openApp('/jobs');
+    expect(await screen.findByRole('heading', { name: 'Job descriptions' }, slow)).toBeInTheDocument();
+    expect(screen.getByText(/old password no longer works/)).toBeInTheDocument();
+    expect(window.location.hash).toBe('');
+    expect(localStorage.getItem('iq:session')).toBe('1');
+  });
+});
+
 describe('live interview', () => {
   it('submits an answer, shows the notes, and offers the next question', async () => {
     const calls = stubApi({

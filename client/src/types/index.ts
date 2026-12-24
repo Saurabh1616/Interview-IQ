@@ -14,8 +14,11 @@ export interface User {
   experienceLevel: ExperienceLevel | '';
   interviewType: InterviewType | '';
   onboarded: boolean;
+  /** False for people who only sign in with Google. */
+  hasPassword: boolean;
 }
 export interface Meta {
+  auth: { google: boolean };
   ai: { configured: boolean; provider: string | null; model: string | null };
 }
 export interface ResumeSummary {

@@ -23,6 +23,7 @@ InterviewIQ is live at https://interviewiq-eo6r.onrender.com, on Render's free p
 | Part | What was checked | What was not |
 | --- | --- | --- |
 | Gemini quality | Two short live interviews: resume analysis, questions, one evaluated answer and a report each | Scores and questions over many interviews. `gemini-helium`, the first choice, failed six of seven requests on 24 December 2026 (timeouts and server errors). `gemini-3.5-flash-lite` took over each time |
+| Google sign-in | The full exchange with Google's replies stubbed, including forged, expired and replayed ones | A real Google account |
 | Groq | Request handling and parsing, with scripted replies | A real request |
 | Atlas Vector Search | In-server and keyword ranking | A query against a real Atlas index |
 | Cloudinary | GridFS storage, the default | Upload to a real Cloudinary account |
@@ -44,8 +45,8 @@ Run on a clean copy of the project, against MongoDB 8:
 
 | Check | Result |
 | --- | --- |
-| Server tests | 43 of 43 passed |
-| Client tests | 17 of 17 passed |
+| Server tests | 53 of 53 passed |
+| Client tests | 19 of 19 passed |
 | TypeScript, client and server | No errors |
 | ESLint | No problems |
 | Production build | Succeeded |
@@ -71,7 +72,7 @@ Required in production: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` (Rend
 
 For real feedback: `GEMINI_API_KEY` or `GROQ_API_KEY`.
 
-Optional: `SMTP_URL` and `MAIL_FROM` (password reset), `CLOUDINARY_*`, `ATLAS_VECTOR_INDEX`.
+Optional: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (Google sign-in), `SMTP_URL` and `MAIL_FROM` (password reset), `CLOUDINARY_*`, `ATLAS_VECTOR_INDEX`.
 
 ## 10. Steps left
 

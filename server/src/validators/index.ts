@@ -19,7 +19,7 @@ export const registerBody = z.object({ name: z.string().trim().min(1, 'Enter you
 export const loginBody = z.object({ email, password: z.string().min(1).max(200) });
 export const forgotBody = z.object({ email });
 export const resetBody = z.object({ token: z.string().min(20).max(200), password });
-export const deleteAccountBody = z.object({ password: z.string().min(1).max(200) });
+export const deleteAccountBody = z.object({ password: z.string().max(200).default(''), email: z.string().trim().toLowerCase().max(200).default('') });
 export const profileBody = z
   .object({
     name: z.string().trim().min(1, 'Enter your name.').max(80),
