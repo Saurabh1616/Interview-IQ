@@ -27,7 +27,7 @@ InterviewIQ is built and runs end to end on a local machine. It is **not deploye
 | Cloudinary | GridFS storage, the default | Upload to a real Cloudinary account |
 | Password reset email | The full flow using the on-screen development link | Sending through a real mail server |
 | Voice input | Buttons, blocked-microphone message, unsupported browsers | Speaking into a real microphone |
-| GitHub Actions, Render, Vercel | The same commands, run by hand on a clean copy | A run on those services |
+| Render, Vercel | The same commands, run by hand on a clean copy and in GitHub Actions, which passed | A run on those services |
 
 ## 3. Not completed
 
