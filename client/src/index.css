@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+
+/*
+ * Two voices. Geist is the interface. Newsreader is anything a person says:
+ * questions, answers and quotes. Purple marks what you can act on; turquoise
+ * marks what went well; amber marks what to work on.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --panel: #11141b;
+  --card: #151923;
+  --raised: #1b202b;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.17);
+  --fg: #f5f6fa;
+  --mute: #969dae;
+  --accent: #8b7cff;
+  --accent-hover: #9d90ff;
+  --on-accent: #0b0d12;
+  --accent-text: #a99eff;
+  --accent-soft: rgb(139 124 255 / 0.14);
+  --good: #66d9c4;
+  --good-soft: rgb(102 217 196 / 0.13);
+  --warn: #e9b567;
+  --warn-soft: rgb(233 181 103 / 0.13);
+  --bad: #ff8d8d;
+  --bad-soft: rgb(255 141 141 / 0.12);
+  --chart-1: #8b7cff;
+  --chart-2: #2fa592;
+  --notch: rgb(255 255 255 / 0.13);
+  --shadow: 0 16px 48px rgb(0 0 0 / 0.5);
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --panel: #eff1f6;
+  --card: #ffffff;
+  --raised: #ffffff;
+  --line: rgb(18 21 28 / 0.1);
+  --line-strong: rgb(18 21 28 / 0.22);
+  --fg: #12151c;
+  --mute: #596173;
+  --accent: #5b4be0;
+  --accent-hover: #4a3bc9;
+  --on-accent: #ffffff;
+  --accent-text: #5142d2;
+  --accent-soft: rgb(91 75 224 / 0.1);
+  --good: #0b7565;
+  --good-soft: rgb(11 117 101 / 0.11);
+  --warn: #8f5200;
+  --warn-soft: rgb(190 112 0 / 0.13);
+  --bad: #b3261e;
+  --bad-soft: rgb(179 38 30 / 0.09);
+  --chart-1: #5b4be0;
+  --chart-2: #0e8f7c;
+  --notch: rgb(18 21 28 / 0.13);
+  --shadow: 0 16px 40px rgb(30 35 60 / 0.16);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-notch: var(--notch);
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-voice: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --shadow-pop: var(--shadow);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-weight: 560;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  dialog::backdrop {
+    background: rgb(5 6 9 / 0.62);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility voice {
+  font-family: var(--font-voice);
+  letter-spacing: -0.006em;
+}
+@utility nums {
+  font-variant-numeric: tabular-nums;
+}
+@utility field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--fg);
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder {
+    color: var(--mute);
+    opacity: 0.75;
+  }
+  &:hover {
+    border-color: color-mix(in srgb, var(--fg) 32%, transparent);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@keyframes listening {
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The landing page sets its sample answer larger than the app does. */
+@media (min-width: 64rem) {
+  .hero-answer {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 4rem;
+  }
+  .hero-answer > p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+}

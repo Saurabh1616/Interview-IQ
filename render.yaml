@@ -1,0 +1,30 @@
+# Render Blueprint. Values marked sync: false are asked for in the dashboard and never stored here.
+services:
+  - type: web
+    name: interviewiq
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # The address people open. With Vercel in front, use the Vercel address.
+      - key: CLIENT_URL
+        sync: false
+      # 1 when people open the Render address directly, 2 when Vercel sits in front.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
