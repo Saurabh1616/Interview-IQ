@@ -7,6 +7,7 @@ InterviewIQ is live at https://interviewiq-aihelp.onrender.com, on Render's free
 ## 1. Completed
 
 - Landing page with an interactive annotated answer, product preview, adaptive question demo, progress example, FAQ
+- Sign-in with Google, confirmed by the owner on the live site
 - Sign up, log in, log out, password reset, protected routes, skippable onboarding, settings, account deletion
 - Dashboard, resumes, job descriptions, interview setup, live interview, results, history, progress
 - Evaluation on six criteria, notes on exact phrases, stronger answers, STAR breakdown
@@ -23,7 +24,6 @@ InterviewIQ is live at https://interviewiq-aihelp.onrender.com, on Render's free
 | Part | What was checked | What was not |
 | --- | --- | --- |
 | Gemini quality | Three short live interviews: resume analysis, questions, one evaluated answer and a report each | Scores and questions over many interviews. `gemini-helium`, the first choice, failed seven of eight requests on 24 December 2026 (timeouts and server errors). `gemini-3.5-flash-lite` took over each time |
-| Google sign-in | The full exchange with Google's replies stubbed, including forged, expired and replayed ones. On the live site, Google accepts the client and shows its sign-in page | Completing sign-in with a real Google account |
 | Groq | Request handling and parsing, with scripted replies | A real request |
 | Atlas Vector Search | In-server and keyword ranking | A query against a real Atlas index |
 | Cloudinary | GridFS storage, the default | Upload to a real Cloudinary account |
