@@ -1,0 +1,18 @@
+# InterviewIQ
+
+> Practice interviews built from your resume and a target job description, with notes on every answer.
+
+- [Home](https://interviewiq-aihelp.onrender.com/): what it does, with sample interviews
+- [Sign up](https://interviewiq-aihelp.onrender.com/signup): an account is needed to practise
+
+## What it does
+
+- Writes interview questions from a resume and a job description
+- Adjusts difficulty to how well you are answering
+- Scores answers on six weighted criteria and annotates your exact words
+- Tracks progress across interviews
+
+## Notes
+
+- Dashboards, resumes, jobs and results are private to each account.
+- [Source code](https://github.com/Saurabh1616/Interview-IQ)
